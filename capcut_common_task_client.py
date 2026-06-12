@@ -517,7 +517,7 @@ def build_request(args):
         babi, body = tts_new_body(texts, args.voice, args.resource_id, args.rate, device)
         path = "/lv/v1/common_task/new"
         query = common_query(device, babi, include_region=True)
-        appid = True
+        appid = getattr(args, "use_appid", True)
     elif args.mode == "stt-new":
         if not args.audio_vid or not args.audio_md5:
             raise SystemExit("need --audio-vid and --audio-md5")
@@ -539,7 +539,7 @@ def build_request(args):
         body = query_body(args.task_id, args.token, req_key, args.bind_id)
         path = "/lv/v1/common_task/query"
         query = common_query(device, None, include_region=False)
-        appid = args.mode == "tts-query"
+        appid = getattr(args, "use_appid", args.mode == "tts-query")
     else:
         raise SystemExit("bad mode")
 
